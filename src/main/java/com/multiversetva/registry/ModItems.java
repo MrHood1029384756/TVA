@@ -4,6 +4,7 @@ import com.multiversetva.MultiverseTvaMod;
 import com.multiversetva.item.AgentTemPadItem;
 import com.multiversetva.item.HeWhoRemainsTemPadItem;
 import com.multiversetva.item.TemPadItem;
+import com.multiversetva.item.VariantTrackerItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -30,8 +31,14 @@ public final class ModItems {
             "he_who_remains_tempad", HeWhoRemainsTemPadItem::new,
             new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 
+    /** Трекер Варианта: радар агента УВИ (HUD: дистанция, направление, измерение). */
+    public static final DeferredItem<VariantTrackerItem> VARIANT_TRACKER = ITEMS.registerItem(
+            "variant_tracker", VariantTrackerItem::new,
+            new Item.Properties().stacksTo(1));
+
     // BlockItem'ы для блоков
     public static final DeferredItem<BlockItem> TVA_MONITOR_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.TVA_MONITOR);
+    public static final DeferredItem<BlockItem> TIMELINE_PROJECTOR_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.TIMELINE_PROJECTOR);
     public static final DeferredItem<BlockItem> RESET_CHARGE_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.RESET_CHARGE);
 
     private ModItems() {

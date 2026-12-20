@@ -15,8 +15,19 @@ public final class ModNetworking {
                 NexusAlertPayload.STREAM_CODEC,
                 ClientPayloadHandler::handleNexusAlert);
 
-        // Шаг 2: клиент → сервер TemPadActionPayload (открытие двери, телепортация)
-        // Шаг 3: клиент → сервер MonitorActionPayload (копирование координат, прун)
+        // Сервер → клиент: синхронизация списка веток мультивселенной
+        registrar.playToClient(
+                SyncBranchesPayload.TYPE,
+                SyncBranchesPayload.STREAM_CODEC,
+                ClientPayloadHandler::handleSync);
+
+        // Клиент → сервер: привязка Трекера из GUI проектора
+        registrar.playToServer(
+                ProjectorTrackPayload.TYPE,
+                ProjectorTrackPayload.STREAM_CODEC,
+                ServerPayloadHandler::handleTrack);
+
+        // Следующие шаги: TemPadActionPayload (открытие двери), MonitorActionPayload
     }
 
     private ModNetworking() {

@@ -37,6 +37,14 @@ public final class ClientPayloadHandler {
         });
     }
 
+    /**
+     * Полная синхронизация списка активных веток мультивселенной.
+     * Обновляет {@link ClientMultiverseCache} (голограмма, GUI, HUD Трекера).
+     */
+    public static void handleSync(SyncBranchesPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> ClientMultiverseCache.update(payload.branches()));
+    }
+
     private ClientPayloadHandler() {
     }
 }

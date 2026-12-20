@@ -1,31 +1,31 @@
 package com.multiversetva.block;
 
-import com.multiversetva.branch.BranchDimensionManager;
+import com.multiversetva.block.entity.ResetChargeBlockEntity;
+import com.multiversetva.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * Заряд перезагрузки (Reset Charge).
+ * Улучшенный заряд перезагрузки (блок-бомба для удаления ветки).
  *
- * <p>Агент УВИ ставит блок на месте События Нексуса в ветвящемся мире.
- * При активации (ПКМ или редстоуном) запускается таймер на 10 секунд
- * (200 тиков) с визуальным эффектом расширяющейся фиолетово-оранжевой сферы,
- * после чего ветка зачищается, а агенты возвращаются в УВИ.</p>
+ * <p>Агент ставит его в измерении-ветвлении рядом с точкой Нексуса и
+ * активирует ПКМ (или редстоуном). Запускается 15-секундный отсчёт
+ * ({@link ResetChargeBlockEntity}): тикающий звук + расширяющаяся
+ * фиолетовая полупрозрачная сфера. По истечении — игроки без иммунитета
+ * уходят по конфигу, ветка удаляется из {@code MultiverseSavedData}
+ * (исчезает с голограммы), измерение помечается на выгрузку.</p>
  */
-public class ResetChargeBlock extends Block {
-
-    /** Таймер активации: 10 секунд = 200 тиков. */
-    public static final int COUNTDOWN_TICKS = 200;
+public class ResetChargeBlock extends Block implements EntityBlock {
 
     public ResetChargeBlock(Properties properties) {
         super(properties);
@@ -34,8 +34,8 @@ public class ResetChargeBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
-            armCharge(serverLevel, pos);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof ResetChargeBlockEntity charge) {
+            charge.arm();
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -44,43 +44,29 @@ public class ResetChargeBlock extends Block {
     protected void neighborChanged(BlockState state, Level level, BlockPos pos,
                                    Block neighborBlock, BlockPos fromPos, boolean isMoving) {
         // Активация редстоуном
-        if (!level.isClientSide && level.hasNeighborSignal(pos) && level instanceof ServerLevel serverLevel) {
-            armCharge(serverLevel, pos);
+        if (!level.isClientSide && level.hasNeighborSignal(pos)
+                && level.getBlockEntity(pos) instanceof ResetChargeBlockEntity charge) {
+            charge.arm();
         }
     }
 
-    private void armCharge(ServerLevel level, BlockPos pos) {
-        level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 0.6F);
-        level.scheduleTick(pos, this, COUNTDOWN_TICKS);
-        level.players().forEach(p -> p.displayClientMessage(Component.translatable(
-                "message.multiversetva.charge.armed", pos.getX(), pos.getY(), pos.getZ()), false));
-    }
-
-    /**
-     * Срабатывание таймера: расширяющаяся фиолетово-оранжевая сфера,
-     * затем зачистка ветки (BranchDimensionManager).
-     */
+    @Nullable
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        // Визуальная волна: 10 расширяющихся колец сферы
-        for (int radius = 1; radius <= 10; radius++) {
-            int points = 30 + radius * 6;
-            for (int i = 0; i < points; i++) {
-                double theta = random.nextDouble() * Math.PI * 2.0D;
-                double phi = Math.acos(2.0D * random.nextDouble() - 1.0D);
-                double x = pos.getX() + 0.5D + radius * Math.sin(phi) * Math.cos(theta);
-                double y = pos.getY() + 0.5D + radius * Math.cos(phi);
-                double z = pos.getZ() + 0.5D + radius * Math.sin(phi) * Math.sin(theta);
-                // фиолетовый (WITCH) и оранжевый (FLAME) цвета волны
-                level.sendParticles(random.nextBoolean()
-                                ? net.minecraft.core.particles.ParticleTypes.WITCH
-                                : net.minecraft.core.particles.ParticleTypes.FLAME,
-                        x, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-            }
-        }
-        level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.0F, 0.4F);
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ResetChargeBlockEntity(pos, state);
+    }
 
-        // Зачистка ветки, в которой стоит заряд (шаг 4 — полная реализация)
-        BranchDimensionManager.requestPrune(level);
+    @Nullable
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(BlockState state, Level level,
+                                                                  BlockEntityType<T> type) {
+        if (type != ModBlockEntities.RESET_CHARGE.get()) {
+            return null;
+        }
+        BlockEntityTicker<ResetChargeBlockEntity> ticker = level.isClientSide
+                ? ResetChargeBlockEntity::clientTick
+                : ResetChargeBlockEntity::serverTick;
+        return (BlockEntityTicker<T>) ticker;
     }
 }

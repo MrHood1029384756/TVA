@@ -23,7 +23,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.AGENT_TEMPAD.get());
                         output.accept(ModItems.HE_WHO_REMAINS_TEMPAD.get());
                         output.accept(ModItems.TVA_MONITOR_ITEM.get());
+                        output.accept(ModItems.TIMELINE_PROJECTOR_ITEM.get());
                         output.accept(ModItems.RESET_CHARGE_ITEM.get());
+                        output.accept(ModItems.VARIANT_TRACKER.get());
                     })
                     .build());
 

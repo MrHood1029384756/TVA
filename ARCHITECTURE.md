@@ -131,3 +131,19 @@ src/main/resources/
   (через модификацию реестров измерений сервера).
 - **Розыск TVA**: признак `isVariant` в аттачменте + рассылка координат агентам.
 - **Время**: `dimension_type/tva.json` с `fixed_time` — день/ночь в TVA не меняется.
+
+---
+
+## 5. Модуль 0.0.2 — Оборудование УВИ (добавлено)
+
+| Компонент | Реализация |
+|---|---|
+| `MultiverseSavedData` | `SavedData` на DataStorage Overworld (`multiverse_data`): все ветки `TimelineBranch` (UUID, измерение, Вариант, причина, `BlockPos nexusOrigin`, `instabilityLevel 0..100`, timestamp, последняя позиция Варианта) |
+| `MultiverseManager` | Серверный фасад: add/remove ветки, рост нестабильности (конфиг, «Красная черта» 100 + тревога при 80%), периодическая синхронизация, следы Трекера, детонация Заряда |
+| `SyncBranchesPayload` | S2C: полный список веток всем игрокам (при изменении, при входе, каждые 5 с) → `ClientMultiverseCache` |
+| `ProjectorTrackPayload` | C2S: «Передать данные на Темпад/Трекер» из GUI проектора — привязывает `VariantTrackerItem` |
+| `TimelineProjectorBlock` + BE + BER | Голограмма над блоком (1.5–2.5): оранжево-белая Священная линия (`RenderType.lines()`), изогнутые фиолетовые ветвления по данным клиентского кэша; >80% — красная мигающая линия. ПКМ — GUI-карта мультивселенной (`TimelineProjectorScreen`): список веток, шкала «Красной черты», координаты Варианта, кнопка передачи на Трекер |
+| `VariantTrackerItem` | Цель — Data Component `TRACKED_VARIANT`; HUD-слой: цель, измерение, дистанция, стрелка направления; сервер в 50 блоках подсвечивает Варианта частицами FLAME (только держателю). Привязка: из GUI проектора или `/tva track <player>` |
+| `ResetChargeBlockEntity` | Таймер 15 с: тикающий звук + расширяющаяся фиолетовая сфера (клиент). Детонация: игроки без иммунитета (креатив/агент УВИ) уходят по конфигу (`SACRED_SPAWN`/`TVA_VOID`), ветка удаляется из SavedData (исчезает с голограммы), измерение помечается на выгрузку |
+| `/tva track <player>`, `/tva untrack` | Команды агентов УВИ (permission 2) |
+| `TVAConfig` | `resetDestination` (SACRED_SPAWN / TVA_VOID), `instabilityPerSecond` |
