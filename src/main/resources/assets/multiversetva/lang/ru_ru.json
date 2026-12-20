@@ -1,0 +1,19 @@
+{
+  "itemGroup.multiversetva.main": "Multiverse & TVA",
+
+  "item.multiversetva.agent_tempad": "Темпад агента",
+  "item.multiversetva.he_who_remains_tempad": "Темпад Того, Кто Остаётся",
+  "block.multiversetva.tva_monitor": "Терминал УВИ",
+  "block.multiversetva.reset_charge": "Заряд перезагрузки",
+
+  "event.multiversetva.dragon_revival": "Возрождение Дракона",
+  "event.multiversetva.kill_limit": "Превышен лимит убийств: 5000",
+
+  "message.multiversetva.tempad.no_energy": "Заряд Темпада исчерпан!",
+  "message.multiversetva.tempad.gui_todo": "Интерфейс Темпада появится на шаге 2 (энергия: %s)",
+  "message.multiversetva.monitor.gui_todo": "Интерфейс Терминала УВИ появится на шаге 3",
+  "message.multiversetva.charge.armed": "Заряд перезагрузки активирован на %s %s %s — ветка будет зачищена через 10 секунд!",
+  "message.multiversetva.branch.pruned": "Ветвь временной линии зачищена. Вы возвращены в УВИ.",
+  "message.multiversetva.variant_became": "Вы стали ВАРИАНТОМ! Причина: %s. Создана ветка: %s",
+  "message.multiversetva.nexus_alert": "[УВИ] СОБЫТИЕ НЕКСУСА: %s — Вариант: %s (ветка %s) в [%s %s %s]"
+}
