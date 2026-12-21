@@ -1,0 +1,26 @@
+{
+  "time_door_open": {
+    "subtitle": "subtitles.multiverse_tva.time_door_open",
+    "sounds": [
+      "multiverse_tva:time_door_open"
+    ]
+  },
+  "nexus_alarm": {
+    "subtitle": "subtitles.multiverse_tva.nexus_alarm",
+    "sounds": [
+      "multiverse_tva:nexus_alarm"
+    ]
+  },
+  "reset_charge_tick": {
+    "subtitle": "subtitles.multiverse_tva.reset_charge_tick",
+    "sounds": [
+      "multiverse_tva:reset_charge_tick"
+    ]
+  },
+  "prune_zap": {
+    "subtitle": "subtitles.multiverse_tva.prune_zap",
+    "sounds": [
+      "multiverse_tva:prune_zap"
+    ]
+  }
+}

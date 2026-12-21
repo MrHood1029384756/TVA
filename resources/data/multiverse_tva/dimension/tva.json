@@ -1,0 +1,13 @@
+{
+  "type": "multiverse_tva:tva",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "layers": [
+        { "block": "minecraft:air", "height": 1 }
+      ],
+      "biome": "minecraft:the_void",
+      "structures": { "structures": {} }
+    }
+  }
+}

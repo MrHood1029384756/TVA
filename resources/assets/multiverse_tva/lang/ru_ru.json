@@ -1,0 +1,14 @@
+{
+  "itemGroup.multiverse_tva.tva": "УВИ — Оборудование",
+  "subtitles.multiverse_tva.time_door_open": "Временная дверь открывается",
+  "subtitles.multiverse_tva.nexus_alarm": "Сирена События Нексуса",
+  "subtitles.multiverse_tva.reset_charge_tick": "Тиканье заряда перезагрузки",
+  "subtitles.multiverse_tva.prune_zap": "Разряд стирания ветки",
+  "item.multiverse_tva.agent_tempad": "Темпад Агента УВИ",
+  "item.multiverse_tva.he_who_remains_tempad": "Темпад Того, Кто Остаётся",
+  "item.multiverse_tva.variant_tracker": "Трекер Варианта",
+  "block.multiverse_tva.tva_monitor": "Монитор УВИ",
+  "block.multiverse_tva.reset_charge": "Заряд перезагрузки",
+  "block.multiverse_tva.timeline_projector": "Голографический проектор линий времени",
+  "block.multiverse_tva.tva_admin_console": "Консоль УВИ"
+}

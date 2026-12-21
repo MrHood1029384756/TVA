@@ -1,0 +1,32 @@
+{
+  "textures": { "0": "multiverse_tva:item/reset_charge" },
+  "elements": [
+    { "from": [4, 0, 4], "to": [12, 2, 12], "faces": {
+      "up": { "texture": "#0", "uv": [0, 0, 8, 8] },
+      "down": { "texture": "#0", "uv": [0, 0, 8, 8] },
+      "north": { "texture": "#0", "uv": [0, 0, 8, 2] },
+      "south": { "texture": "#0", "uv": [0, 0, 8, 2] },
+      "west": { "texture": "#0", "uv": [0, 0, 8, 2] },
+      "east": { "texture": "#0", "uv": [0, 0, 8, 2] }
+    } },
+    { "from": [5, 2, 5], "to": [11, 12, 11], "faces": {
+      "up": { "texture": "#0", "uv": [0, 0, 6, 6] },
+      "down": { "texture": "#0", "uv": [0, 0, 6, 6] },
+      "north": { "texture": "#0", "uv": [0, 0, 6, 10] },
+      "south": { "texture": "#0", "uv": [0, 0, 6, 10] },
+      "west": { "texture": "#0", "uv": [0, 0, 6, 10] },
+      "east": { "texture": "#0", "uv": [0, 0, 6, 10] }
+    } },
+    { "from": [6, 12, 6], "to": [10, 14, 10], "faces": {
+      "up": { "texture": "#0", "uv": [0, 0, 4, 4] },
+      "down": { "texture": "#0", "uv": [0, 0, 4, 4] },
+      "north": { "texture": "#0", "uv": [0, 0, 4, 2] },
+      "south": { "texture": "#0", "uv": [0, 0, 4, 2] },
+      "west": { "texture": "#0", "uv": [0, 0, 4, 2] },
+      "east": { "texture": "#0", "uv": [0, 0, 4, 2] }
+    } }
+  ],
+  "display": {
+    "gui": { "rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.8, 0.8, 0.8] }
+  }
+}
